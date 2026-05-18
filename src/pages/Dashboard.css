@@ -1,0 +1,152 @@
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  overflow-x: auto;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  color: var(--text-primary);
+}
+
+.kanban-board-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.board-title {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+}
+
+.board-divider {
+  border: none;
+  border-top: 2px dashed var(--border-color);
+  margin: 1rem 0;
+}
+
+.kanban-lanes {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  /* flex-wrap: nowrap; - garante que fiquem lado a lado */
+  /* Remove scroll horizontal interno e permite os itens espremerem ou o container quebrar se muito pequeno */
+  flex-wrap: wrap;
+}
+
+.kanban-lane {
+  flex: 1;
+  min-width: 120px;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem;
+}
+
+.lane-header {
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.4rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  color: white;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lane-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 100px;
+  /* Para permitir que itens sejam soltos em colunas vazias */
+}
+
+.kanban-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  cursor: grab;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+
+.kanban-card:hover {
+  border-color: var(--accent-light);
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.25rem;
+}
+
+.company-name {
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.job-title {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.score-badge {
+  background-color: var(--accent-light);
+  color: var(--accent-primary);
+  padding: 0.15rem 0.4rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.favorite-btn {
+  padding: 0.1rem;
+}
+
+/* Lane Header Colors based on status */
+.status-salva {
+  background-color: var(--status-saved);
+}
+
+.status-candidatura {
+  background-color: var(--status-applied);
+}
+
+.status-entrevista-rh {
+  background-color: var(--status-hr);
+}
+
+.status-entrevista-técnica {
+  background-color: var(--status-tech);
+}
+
+.status-proposta {
+  background-color: var(--status-offer);
+}
+
+.status-descartada {
+  background-color: var(--status-discarded);
+}

@@ -1,0 +1,32 @@
+.discarded-card {
+  opacity: 0.8;
+}
+
+.discarded-card:hover {
+  opacity: 1;
+}
+
+.discard-reason-section {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: 0.5rem;
+  padding-top: 1.5rem;
+}
+
+.discard-reason-section .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.discard-reason-section p {
+  margin-top: 0.5rem;
+  color: var(--status-discarded);
+  background-color: var(--bg-primary);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  font-weight: 500;
+}
