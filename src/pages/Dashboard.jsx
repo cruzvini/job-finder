@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useJobs } from '../hooks/useJobs';
 import { useModal } from '../contexts/ModalContext';
-import { Star } from 'lucide-react';
+import { Star, Calendar } from 'lucide-react';
+import { getInteractionColor, formatDate } from '../utils/dateUtils';
 import './Dashboard.css';
 
-const COLUMNS = ['Salva', 'Candidatura', 'Entrevista RH', 'Entrevista técnica', 'Proposta', 'Descartada'];
+const COLUMNS = ['Candidatura', 'Entrevista RH', 'Entrevista técnica', 'Proposta', 'Descartada'];
 
 export default function Dashboard() {
   const { jobs, updateJob } = useJobs();
@@ -52,8 +53,13 @@ export default function Dashboard() {
         </button>
       </div>
       <p className="job-title">{job.title}</p>
-      <div className="card-footer">
-        <span className="score-badge">⭐ {job.score}/10</span>
+      <div className="card-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
+        <span className="score-badge" style={{ padding: '0.2rem 0.5rem', marginBottom: 0 }}>⭐ {job.score}/10</span>
+        {job.lastInteractionDate && (
+          <span style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '4px', color: getInteractionColor(job.lastInteractionDate, job.status) }}>
+            <Calendar size={12} /> {formatDate(job.lastInteractionDate)}
+          </span>
+        )}
       </div>
     </div>
   );

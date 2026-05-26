@@ -1,6 +1,7 @@
 import { useJobs } from '../hooks/useJobs';
 import { useModal } from '../contexts/ModalContext';
-import { Star } from 'lucide-react';
+import { Star, Calendar } from 'lucide-react';
+import { getInteractionColor, formatDate } from '../utils/dateUtils';
 import './Dashboard.css';
 
 export default function FinishedJobs() {
@@ -34,9 +35,16 @@ export default function FinishedJobs() {
               </button>
             </div>
             <p className="job-title">{job.title}</p>
-            <div className="card-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div className="card-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
               <span className={`lane-header status-${job.status.replace(' ', '-').toLowerCase()}`} style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', marginBottom: 0 }}>{job.status}</span>
-              <span className="score-badge">⭐ {job.score}/10</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                {job.lastInteractionDate && (
+                  <span style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '4px', color: getInteractionColor(job.lastInteractionDate, job.status) }}>
+                    <Calendar size={12} /> {formatDate(job.lastInteractionDate)}
+                  </span>
+                )}
+                <span className="score-badge" style={{ padding: '0.2rem 0.5rem', marginBottom: 0 }}>⭐ {job.score}/10</span>
+              </div>
             </div>
           </div>
         ))}

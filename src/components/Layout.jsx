@@ -1,6 +1,6 @@
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { Moon, Sun, Briefcase, LayoutDashboard, ArchiveX, Bookmark, Plus } from 'lucide-react';
+import { Moon, Sun, Briefcase, LayoutDashboard, ArchiveX, Bookmark, Plus, Users } from 'lucide-react';
 import { useJobs } from '../hooks/useJobs';
 import { useModal } from '../contexts/ModalContext';
 import './Layout.css';
@@ -8,7 +8,7 @@ import './Layout.css';
 export default function Layout() {
   const [isDark, setIsDark] = useState(() => {
     const saved = localStorage.getItem('@jobs-theme');
-    return saved === 'dark';
+    return saved ? saved === 'dark' : true;
   });
   const location = useLocation();
   const navigate = useNavigate();
@@ -30,7 +30,7 @@ export default function Layout() {
   const isActive = (path) => location.pathname === path ? 'active' : '';
 
   // Contadores
-  const savedCount = jobs.filter(j => j.status === 'Salva').length;
+  const talentPoolCount = jobs.filter(j => j.status === 'Banco de talentos').length;
   const inProgressCount = jobs.filter(j => ['Candidatura', 'Entrevista RH', 'Entrevista técnica'].includes(j.status)).length;
   const finishedCount = jobs.filter(j => ['Descartada', 'Proposta'].includes(j.status)).length;
 
@@ -48,9 +48,9 @@ export default function Layout() {
             <LayoutDashboard size={20} />
             Dashboard
           </Link>
-          <Link to="/salvas" className={`nav-link ${isActive('/salvas')}`}>
-            <Bookmark size={20} />
-            Salvas ({savedCount})
+          <Link to="/banco-de-talentos" className={`nav-link ${isActive('/banco-de-talentos')}`}>
+            <Users size={20} />
+            Banco de Talentos ({talentPoolCount})
           </Link>
           <Link to="/em-andamento" className={`nav-link ${isActive('/em-andamento')}`}>
             <Briefcase size={20} />
