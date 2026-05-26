@@ -1,5 +1,6 @@
 import { createContext, useState, useEffect, useContext } from 'react';
 import { supabase } from '../lib/supabase';
+import { useAuth } from './AuthContext';
 
 export const JobsContext = createContext();
 
@@ -53,14 +54,21 @@ const mapToDB = (appJob) => {
 };
 
 export function JobsProvider({ children }) {
+  const { user } = useAuth();
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const fetchJobs = async () => {
+    if (!user) {
+      setJobs([]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const { data, error } = await supabase
       .from('jobs')
       .select('*')
+      .eq('user_id', user.id)
       .order('created_at', { ascending: false });
       
     if (error) {
@@ -73,10 +81,14 @@ export function JobsProvider({ children }) {
 
   useEffect(() => {
     fetchJobs();
-  }, []);
+  }, [user]);
 
   const addJob = async (job) => {
-    const dbData = mapToDB(job);
+    if (!user) return;
+    const dbData = {
+      ...mapToDB(job),
+      user_id: user.id
+    };
     const { data, error } = await supabase
       .from('jobs')
       .insert([dbData])

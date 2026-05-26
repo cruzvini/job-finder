@@ -1,8 +1,9 @@
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import { Moon, Sun, Briefcase, LayoutDashboard, ArchiveX, Bookmark, Plus, Users } from 'lucide-react';
+import { Moon, Sun, Briefcase, LayoutDashboard, ArchiveX, Plus, Users, LogOut } from 'lucide-react';
 import { useJobs } from '../hooks/useJobs';
 import { useModal } from '../contexts/ModalContext';
+import { useAuth } from '../contexts/AuthContext';
 import './Layout.css';
 
 export default function Layout() {
@@ -14,6 +15,7 @@ export default function Layout() {
   const navigate = useNavigate();
   const { jobs } = useJobs();
   const { openModal } = useModal();
+  const { signOut } = useAuth();
 
   useEffect(() => {
     if (isDark) {
@@ -61,6 +63,12 @@ export default function Layout() {
             Finalizadas ({finishedCount})
           </Link>
         </nav>
+        <div className="sidebar-footer">
+          <button className="nav-link logout-btn" onClick={signOut}>
+            <LogOut size={20} />
+            Sair
+          </button>
+        </div>
       </aside>
       
       <main className="main-content">

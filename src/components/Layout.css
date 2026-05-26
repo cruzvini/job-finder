@@ -99,3 +99,21 @@
   margin-left: 0.5rem;
 }
 
+.sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+}
+
+.logout-btn {
+  width: 100%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--status-discarded) !important;
+}
+
+.logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.08) !important;
+}
+
