@@ -5,7 +5,7 @@ import { getInteractionColor, formatDate } from '../utils/dateUtils';
 import './Dashboard.css';
 
 export default function FinishedJobs() {
-  const { jobs, updateJob } = useJobs();
+  const { jobs, updateJob, searchQuery } = useJobs();
   const { openModal } = useModal();
 
   const finishedJobs = jobs.filter(j => ['Descartada', 'Proposta'].includes(j.status));
@@ -15,41 +15,90 @@ export default function FinishedJobs() {
     updateJob(job.id, { isFavorite: !job.isFavorite });
   };
 
+  const getCompanyAvatar = (name) => {
+    if (!name) return '?';
+    return name.slice(0, 2).toUpperCase();
+  };
+
+  const getPriorityConfig = (priority) => {
+    const config = {
+      low: { label: 'Baixa', class: 'p-low', color: '#64748b' },
+      medium: { label: 'Média', class: 'p-medium', color: '#fbbf24' },
+      high: { label: 'Alta', class: 'p-high', color: '#f87171' },
+      urgent: { label: 'Urgente', class: 'p-urgent', color: '#ef4444' }
+    };
+    return config[priority || 'medium'];
+  };
+
+  const filterJobs = (jobList) => {
+    if (!searchQuery) return jobList;
+    const query = searchQuery.toLowerCase();
+    return jobList.filter(job => 
+      job.company.toLowerCase().includes(query) ||
+      job.title.toLowerCase().includes(query) ||
+      job.status.toLowerCase().includes(query)
+    );
+  };
+
+  const filteredJobs = filterJobs(finishedJobs);
+
   return (
     <div className="dashboard-container">
-      <div className="dashboard-header">
-        <h1>Vagas Finalizadas ({finishedJobs.length})</h1>
+      <div className="dashboard-header" style={{ marginBottom: '1.5rem' }}>
+        <h1>Vagas Finalizadas</h1>
+        <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+          Processos encerrados (propostas aceitas ou candidaturas descartadas) ({finishedJobs.length})
+        </span>
       </div>
       
-      <div className="lane-content" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem', flex: 'none' }}>
-        {finishedJobs.map(job => (
-          <div 
-            key={job.id} 
-            className="kanban-card"
-            onClick={() => openModal(job.id)}
-          >
-            <div className="card-header">
-              <span className="company-name">{job.company}</span>
-              <button className="favorite-btn" onClick={(e) => toggleFavorite(e, job)}>
-                <Star size={16} fill={job.isFavorite ? 'var(--status-tech)' : 'none'} color={job.isFavorite ? 'var(--status-tech)' : 'var(--text-muted)'} />
-              </button>
-            </div>
-            <p className="job-title">{job.title}</p>
-            <div className="card-footer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
-              <span className={`lane-header status-${job.status.replace(' ', '-').toLowerCase()}`} style={{ fontSize: '0.7rem', padding: '0.2rem 0.5rem', marginBottom: 0 }}>{job.status}</span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+      <div className="lane-content" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.25rem', flex: 'none' }}>
+        {filteredJobs.map(job => {
+          const priority = getPriorityConfig(job.priority);
+          return (
+            <div 
+              key={job.id} 
+              className="kanban-card"
+              onClick={() => openModal(job.id)}
+              style={{ minHeight: '150px', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}
+            >
+              <div className="card-header">
+                <div className="card-company-info">
+                  <div className="company-logo-badge">
+                    {getCompanyAvatar(job.company)}
+                  </div>
+                  <span className="company-name">{job.company}</span>
+                </div>
+                <button className="favorite-btn" onClick={(e) => toggleFavorite(e, job)}>
+                  <Star size={14} fill={job.isFavorite ? '#fbbf24' : 'none'} color={job.isFavorite ? '#fbbf24' : 'var(--text-muted)'} />
+                </button>
+              </div>
+              
+              <h3 className="card-job-title" style={{ fontSize: '0.9rem' }}>{job.title}</h3>
+              
+              <div className="card-tags-row">
+                <span className={`status-tag-inline status-${job.status.replace(' ', '-').toLowerCase()}`}>
+                  {job.status}
+                </span>
+                {job.salary && <span className="card-tag salary-tag">R$ {job.salary}</span>}
+                {job.score && <span className="card-tag score-tag">★ {job.score}/10</span>}
+              </div>
+
+              <div className="card-footer" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.04)', paddingTop: '0.5rem', marginTop: 'auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className={`priority-pill ${priority.class}`}>
+                  <span className="priority-dot" style={{ backgroundColor: priority.color }}></span>
+                  {priority.label}
+                </span>
                 {job.lastInteractionDate && (
-                  <span style={{ fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: '4px', color: getInteractionColor(job.lastInteractionDate, job.status) }}>
-                    <Calendar size={12} /> {formatDate(job.lastInteractionDate)}
+                  <span style={{ fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: '4px', color: getInteractionColor(job.lastInteractionDate, job.status) }}>
+                    <Calendar size={11} /> {formatDate(job.lastInteractionDate)}
                   </span>
                 )}
-                <span className="score-badge" style={{ padding: '0.2rem 0.5rem', marginBottom: 0 }}>⭐ {job.score}/10</span>
               </div>
             </div>
-          </div>
-        ))}
-        {finishedJobs.length === 0 && (
-          <p style={{ color: 'var(--text-secondary)' }}>Nenhuma vaga finalizada.</p>
+          );
+        })}
+        {filteredJobs.length === 0 && (
+          <p style={{ color: 'var(--text-secondary)', fontStyle: 'italic', gridColumn: '1 / -1' }}>Nenhuma vaga finalizada localizada.</p>
         )}
       </div>
     </div>

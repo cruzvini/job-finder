@@ -25,6 +25,8 @@ const mapToApp = (dbJob) => ({
   salary: dbJob.salary || '',
   isFavorite: dbJob.is_favorite || false,
   notes: dbJob.notes || '',
+  description: dbJob.description || '',
+  priority: dbJob.priority || 'medium',
   lastInteractionDate: dbJob.last_interaction_date || '',
   createdAt: dbJob.created_at
 });
@@ -49,6 +51,8 @@ const mapToDB = (appJob) => {
   if (appJob.salary !== undefined) dbObj.salary = appJob.salary;
   if (appJob.isFavorite !== undefined) dbObj.is_favorite = appJob.isFavorite;
   if (appJob.notes !== undefined) dbObj.notes = appJob.notes;
+  if (appJob.description !== undefined) dbObj.description = appJob.description;
+  if (appJob.priority !== undefined) dbObj.priority = appJob.priority;
   if (appJob.lastInteractionDate !== undefined) dbObj.last_interaction_date = appJob.lastInteractionDate;
   return dbObj;
 };
@@ -57,6 +61,7 @@ export function JobsProvider({ children }) {
   const { user } = useAuth();
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const fetchJobs = async () => {
     if (!user) {
@@ -137,7 +142,7 @@ export function JobsProvider({ children }) {
   };
 
   return (
-    <JobsContext.Provider value={{ jobs, addJob, updateJob, deleteJob, loading }}>
+    <JobsContext.Provider value={{ jobs, addJob, updateJob, deleteJob, loading, searchQuery, setSearchQuery }}>
       {children}
     </JobsContext.Provider>
   );

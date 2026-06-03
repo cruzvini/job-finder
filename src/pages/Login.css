@@ -18,6 +18,8 @@
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
   padding: 2.5rem 2rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   transition: all 0.3s ease;
 }
 
@@ -110,7 +112,7 @@
   transition: color 0.2s ease;
 }
 
-.input-with-icon input {
+.login-card .input-with-icon input {
   width: 100%;
   padding-left: 2.5rem;
   height: 42px;

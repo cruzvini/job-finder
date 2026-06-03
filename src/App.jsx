@@ -8,7 +8,7 @@ import Login from './pages/Login';
 import { ModalProvider } from './contexts/ModalContext';
 import { JobsProvider } from './contexts/JobsContext';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
-import JobModal from './components/JobModal';
+import JobDrawer from './components/JobDrawer';
 
 function ProtectedRoute() {
   const { user, loading } = useAuth();
@@ -74,7 +74,7 @@ function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </BrowserRouter>
-          <JobModal />
+          <JobDrawer />
         </ModalProvider>
       </JobsProvider>
     </AuthProvider>

@@ -2,14 +2,73 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
-  overflow-x: auto;
 }
 
-.dashboard-header h1 {
+/* Metrics Grid Panel */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.metric-card {
+  background-color: var(--bg-secondary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.metric-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metric-header span {
+  font-size: 0.775rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-icon.blue { color: var(--status-applied); }
+.metric-icon.purple { color: var(--status-hr); }
+.metric-icon.green { color: var(--status-offer); }
+.metric-icon.gold { color: #fbbf24; }
+
+.metric-value {
   font-size: 2rem;
+  font-weight: 800;
   color: var(--text-primary);
+  line-height: 1;
 }
 
+.metric-subtitle {
+  font-size: 0.725rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Board Structure */
 .kanban-board-section {
   display: flex;
   flex-direction: column;
@@ -17,136 +76,254 @@
 }
 
 .board-title {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
   color: var(--text-secondary);
 }
 
 .board-divider {
   border: none;
-  border-top: 2px dashed var(--border-color);
-  margin: 1rem 0;
+  border-top: 1px solid var(--border-color);
+  margin: 1.5rem 0;
 }
 
 .kanban-lanes {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
   gap: 1rem;
-  padding-bottom: 1rem;
-  /* flex-wrap: nowrap; - garante que fiquem lado a lado */
-  /* Remove scroll horizontal interno e permite os itens espremerem ou o container quebrar se muito pequeno */
-  flex-wrap: wrap;
+  align-items: start;
 }
 
 .kanban-lane {
-  flex: 1;
-  min-width: 120px;
-  background-color: var(--bg-tertiary);
+  background-color: rgba(17, 24, 39, 0.25);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
-  padding: 0.4rem;
+  padding: 0.6rem;
+  min-height: 500px;
 }
 
 .lane-header {
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 0.4rem;
-  margin-bottom: 0.5rem;
-  text-align: center;
+  font-weight: 700;
+  font-size: 0.775rem;
+  padding: 0.5rem;
+  margin-bottom: 0.75rem;
   border-radius: var(--radius-md);
-  color: white;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(255, 255, 255, 0.02);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.lane-count {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.05rem 0.35rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
 }
 
 .lane-content {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  min-height: 100px;
-  /* Para permitir que itens sejam soltos em colunas vazias */
+  min-height: 350px;
 }
 
+/* Linear Card Aesthetic */
 .kanban-card {
   background-color: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
-  padding: 0.75rem;
+  padding: 0.85rem;
   cursor: grab;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .kanban-card:active {
   cursor: grabbing;
-  transform: scale(0.98);
+  transform: scale(0.97);
 }
 
 .kanban-card:hover {
-  border-color: var(--accent-light);
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.02);
   box-shadow: var(--shadow-md);
 }
 
 .card-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 0.25rem;
+  align-items: center;
+  width: 100%;
+}
+
+.card-company-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.company-logo-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-hover));
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .company-name {
-  font-weight: 600;
-  font-size: 0.8rem;
-  color: var(--text-primary);
-}
-
-.job-title {
-  font-size: 0.7rem;
+  font-size: 0.775rem;
+  font-weight: 700;
   color: var(--text-secondary);
-  margin-bottom: 0.75rem;
-}
-
-.card-footer {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.score-badge {
-  background-color: var(--accent-light);
-  color: var(--accent-primary);
-  padding: 0.15rem 0.4rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.65rem;
-  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .favorite-btn {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.1rem;
 }
 
-/* Lane Header Colors based on status */
-.status-salva {
-  background-color: var(--status-saved);
+.favorite-btn:hover {
+  color: #fbbf24;
 }
 
-.status-candidatura {
-  background-color: var(--status-applied);
+.card-job-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
 }
 
-.status-entrevista-rh {
-  background-color: var(--status-hr);
+/* Card Tags Row */
+.card-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
 }
 
-.status-entrevista-técnica {
-  background-color: var(--status-tech);
+.card-tag {
+  font-size: 0.675rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
 }
 
-.status-proposta {
-  background-color: var(--status-offer);
+.card-tag.salary-tag {
+  color: var(--status-offer);
+  border-color: rgba(16, 185, 129, 0.15);
+  background-color: rgba(16, 185, 129, 0.05);
 }
 
-.status-descartada {
-  background-color: var(--status-discarded);
+.card-tag.score-tag {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.15);
+  background-color: rgba(251, 191, 36, 0.05);
 }
+
+/* Card Footer with Priority dot and date */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  padding-top: 0.5rem;
+  margin-top: 0.2rem;
+  width: 100%;
+}
+
+.priority-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.675rem;
+  font-weight: 700;
+}
+
+.priority-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.card-date-badge {
+  font-size: 0.675rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Media Queries for metrics grid & kanban */
+@media (max-width: 1200px) {
+  .kanban-lanes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .kanban-lanes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .kanban-lanes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Simple inline status tags for list grids */
+.status-tag-inline {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.125rem 0.45rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.status-tag-inline.status-candidatura { color: var(--status-applied); border: 1px solid rgba(56, 189, 248, 0.2); background: rgba(56, 189, 248, 0.05); }
+.status-tag-inline.status-entrevista-rh { color: var(--status-hr); border: 1px solid rgba(192, 132, 252, 0.2); background: rgba(192, 132, 252, 0.05); }
+.status-tag-inline.status-entrevista-técnica { color: var(--status-tech); border: 1px solid rgba(251, 191, 36, 0.2); background: rgba(251, 191, 36, 0.05); }
+.status-tag-inline.status-proposta { color: var(--status-offer); border: 1px solid rgba(52, 211, 153, 0.2); background: rgba(52, 211, 153, 0.05); }
+.status-tag-inline.status-descartada { color: var(--status-discarded); border: 1px solid rgba(248, 113, 113, 0.2); background: rgba(248, 113, 113, 0.05); }
